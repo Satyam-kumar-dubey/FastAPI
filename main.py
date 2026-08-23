@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from mockdata import Products
 
 app = FastAPI()
 
@@ -10,3 +11,14 @@ def welcome():
 @app.get("/contact")
 def contact_page():
     return "This is the Contact Page of our FastAPI server"
+
+@app.get("/products/{product_id}")
+def get_products(product_id: int):
+    
+    for OneProduct in Products:
+        if OneProduct["id"] == product_id:
+            return OneProduct
+    
+    return {
+        "message" : "Product not found"
+    }
