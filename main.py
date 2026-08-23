@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from fastapi import Request      #The request contains all the query parameters inside it.
 from mockdata import Products
 
 app = FastAPI()
@@ -26,5 +27,6 @@ def get_products(product_id: int):
     
 #Query Parameters
 @app.get("/about")
-def greet(name:str, age:int):
-    return f"Hi {name} , Your age is {age}"
+def greet(request: Request):
+    query_params = dict(request.query_params)
+    return f"Hi {query_params.get("name")} , Your age is {query_params.get("age")}"
