@@ -57,3 +57,18 @@ def update_product(product_data : DTOS, product_id: int):
             }
     
     return { "message" : "product is not found for this id"}
+
+
+## Delete Method
+
+@app.delete("/delete_product/{product_id}")
+def delete_product(product_id : int):
+    for index, oneProduct in enumerate(Products):
+        if oneProduct.get("id") == product_id:
+            deleted_product = Products.pop(index)
+            return {
+                "message" : "Data deleted successfully",
+                "data" : deleted_product
+            }
+            
+    return {"message": "Product not found with this id"}
