@@ -2,6 +2,7 @@
 from fastapi import FastAPI
 from fastapi import Request      #The request contains all the query parameters inside it.
 from mockdata import Products
+from dtos import DTOS
 
 app = FastAPI()
 
@@ -34,8 +35,25 @@ def greet(request: Request):
 
 ## POST Method
 
-@app.post("/createData")
-def create ():
+@app.post("/createProduct")
+def create_Product (product_data : DTOS):
+    product_data = product_data.model_dump()
+    Products.append(product_data)
     return {
-        "message" : "Data created successfully"
+        "message" : "Data created successfully",
+        "data" : Products
     }
+    
+## Update (PUT) Method
+
+@app.put("/update_product/{product_id}")
+def update_product(product_data : DTOS, product_id: int):
+    for index, oneProduct in enumerate(Products):
+        if oneProduct.get("id") == product_id:
+            Products[index] = product_data.model_dump()
+            return {
+                "message" : "Data updated successfully",
+                "data" : product_data
+            }
+    
+    return { "message" : "product is not found for this id"}
