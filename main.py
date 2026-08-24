@@ -13,7 +13,7 @@ def welcome():
 def contact_page():
     return "This is the Contact Page of our FastAPI server"
 
-#Path Parameters 
+## Path Parameters 
 @app.get("/products/{product_id}")
 def get_products(product_id: int):
     
@@ -25,8 +25,17 @@ def get_products(product_id: int):
         "message" : "Product not found"
     }
     
-#Query Parameters
+## Query Parameters
 @app.get("/about")
 def greet(request: Request):
     query_params = dict(request.query_params)
     return f"Hi {query_params.get("name")} , Your age is {query_params.get("age")}"
+
+
+## POST Method
+
+@app.post("/createData")
+def create ():
+    return {
+        "message" : "Data created successfully"
+    }
